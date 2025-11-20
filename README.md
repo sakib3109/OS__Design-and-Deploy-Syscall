@@ -1,86 +1,53 @@
-# Operating Systems — Lab 2
+# Project: OS Design and Deploy - Syscall Lab
+------------------------------------------------------------
+# Purpose
+- Brief explanation of the lab goal (e.g., add new system call(s) or modify syscall dispatch).
+- State what you implemented in one line (replace placeholders below).
 
-## Overview
-This repository contains the materials and source code for Lab 2 of the Operating Systems course. The lab focuses on (describe the lab objective briefly, e.g., process creation/management, inter-process communication, scheduling experiments, etc.). Follow the instructions below to build, run, and submit your work.
+# What I implemented (replace with your actual items)
+- Implemented syscall: <NAME> (syscall number: <N>) — description of behavior.
+- Added user-space wrapper: <libname>/<wrapper.c>.
+- Modified kernel files: <list kernel files changed>.
+- Updated syscall table: <file path>.
+- Added tests or example user programs: <test1.c>, <test2.c>.
 
-## Prerequisites
--  Linux / WSL with:
-  - GCC (gcc/g++)
-  - make (optional but recommended)
-  - A text editor or IDE (VS Code, etc.)
-- Basic knowledge of C/C++ and the command line.
-- Lab instructions/handout provided by the instructor.
+# How the code works (high-level)
+1. User program calls the user-space wrapper (e.g., my_syscall()).
+2. The wrapper issues the appropriate trap/invoke (e.g., syscall instruction / int 0x80) with the assigned syscall number and arguments.
+3. The kernel syscall dispatcher receives the trap and looks up the syscall number in the syscall table.
+4. The kernel calls your implemented kernel function (e.g., sys_<name>) which performs the requested action and returns a value or sets errno.
+5. The wrapper returns the result to the user program.
 
-## Repository layout
-- src/            — source code for the lab exercises
-- bin/            — compiled binaries (ignored by VCS)
-- docs/           — lab handout, notes, diagrams
-- scripts/        — helper scripts for building or testing
-- Makefile        — build helper (if present)
-- README.md       — this file
+# Files changed / important locations (replace with actual paths)
+- kernel/<file>.c        : Implementation of sys_<name>.
+- arch/<arch>/syscall_table.S or include/syscall.h : Added syscall number and table entry.
+- lib/<wrapper>.c        : User-space wrapper calling the syscall.
+- tests/<test>.c         : Example programs to exercise the syscall.
+- Makefile               : Build rules for kernel/user parts (if modified).
 
-(Adjust the list to match actual files in your working set.)
+# Build and run
+- Kernel build: describe how to build the kernel or module (commands).
+  e.g., make -C /lib/modules/$(uname -r)/build M=$(PWD) modules
+- User-space build: gcc -o test tests/test.c
+- Run: sudo insmod my_module.ko (if module) && ./test
 
-## Setup
-1. Open a terminal in the project folder:
-   - Windows: PowerShell or Command Prompt
-   - Linux/WSL/macOS: bash/zsh
-2. If using make:
-   - Run: make
-   - Binaries will be produced in bin/ or as specified in the Makefile
-3. Manual compile (example C program):
-   - cd src
-   - gcc -o ../bin/myprog myprog.c
+# Testing and expected output
+- Describe test cases and expected outputs.
+  e.g., ./test prints "Hello from syscall" and returns 0.
 
-## Build & Run examples
-- Build all:
-  - make
-- Build a single program:
-  - gcc -o bin/program src/program.c
-- Run:
-  - ./bin/program [args]
-- Example:
-  - ./bin/scheduler input.txt
+# Debugging tips
+- Use printk() in kernel code to trace execution.
+- Check dmesg for kernel messages: sudo dmesg | tail
+- Verify syscall numbers don't conflict with existing ones.
+- Use strace on user programs to see syscall invocation (if applicable).
 
-Include command-line examples specific to your lab programs and expected output snippets here.
+# What to include in your submission
+- Patch or diffs for modified kernel files.
+- Source for user-space wrapper and tests.
+- Exact syscall numbers and a short explanation for each implemented syscall.
 
-## Lab tasks & deliverables
-1. Implement the functions specified in the lab handout (list the main tasks: e.g., implement fork/exec demo, implement scheduling simulator, IPC via pipes).
-2. Provide test cases and sample inputs in the tests/ or docs/ folder.
-3. Deliverables:
-   - Source code in src/
-   - A short report (docs/report.pdf or docs/report.md) describing:
-     - Approach
-     - Test results and sample outputs
-     - Observations and conclusions
-   - A Makefile (if not already present)
+# Notes
+- Replace all <> placeholders with your actual implementation details.
+- Keep the explanation concise and specific to your changes for grading.
 
-## Submission instructions
-- Package files:
-  - Create a zip or tar.gz named: <studentID>_Lab2.zip (or follow instructor's naming rules)
-  - Include src/, docs/, Makefile, and any scripts
-- Submit via the course LMS or as instructed by the TA.
-- Late/format rules: follow the course/TA policy.
-
-## Grading checklist
-- Code compiles and runs: 30%
-- Correctness of implementations: 40%
-- Report clarity and test coverage: 20%
-- Code quality and comments: 10%
-
-Adjust percentages according to instructor rubric.
-
-## Troubleshooting
-- Permission errors: ensure execute permissions for binaries (`chmod +x bin/*` on Unix).
-- Missing header or library errors: verify development tools are installed (build-essential on Debian/Ubuntu).
-- If a program crashes, run under gdb or add print/debug logs.
-
-## References
-- Course lab handout (docs/)
-- Man pages: `man fork`, `man exec`, `man pthread_create` (for Unix)
-- Recommended reading: Tanenbaum — Modern Operating Systems (select chapters)
-
-## Contact / Notes
-- For issues, ask your TA or open an issue in the repo (if used).
-- Document any deviations from the lab handout in docs/README-changes.md.
-
+End of file.
