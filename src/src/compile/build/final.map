@@ -1,0 +1,477 @@
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x0000000008000000 0x0000000000080000 xr
+SRAM             0x0000000020000000 0x0000000000020000 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD object/kmath.o
+LOAD object/kfloat.o
+LOAD object/cm4.o
+LOAD object/mcu_info.o
+LOAD object/kstring.o
+LOAD object/kmain.o
+LOAD object/stm32_startup.o
+LOAD object/sys_clock.o
+LOAD object/sys_usart.o
+LOAD object/sys_gpio.o
+LOAD object/kstdio.o
+LOAD object/sys_init.o
+LOAD object/unistd.o
+LOAD object/times.o
+LOAD object/kunistd.o
+LOAD object/ktimes.o
+LOAD object/syscall.o
+LOAD object/serial_lin.o
+LOAD object/UsartRingBuffer.o
+LOAD object/debug.o
+LOAD object/timer.o
+LOAD object/sys_err.o
+LOAD object/sys_rtc.o
+
+.text           0x0000000008000000     0x5a94
+                0x0000000008000000                _stext = .
+ *(.isr_vector)
+ .isr_vector    0x0000000008000000      0x1c4 object/stm32_startup.o
+                0x0000000008000000                NVIC_VECTOR
+ *(.text)
+ .text          0x00000000080001c4       0x4e object/kmath.o
+                0x00000000080001c4                __pow
+ *fill*         0x0000000008000212        0x2 
+ .text          0x0000000008000214      0xf10 object/kfloat.o
+                0x0000000008000214                __aeabi_f2d
+                0x00000000080002da                __aeabi_d2f
+                0x0000000008000362                __aeabi_d2iz
+                0x00000000080003f2                __aeabi_d2i
+                0x0000000008000482                get_decimal_part
+                0x000000000800056c                __aeabi_ui2d
+                0x00000000080005ec                __aeabi_d2uiz
+                0x0000000008000662                __aeabi_dsub
+                0x000000000800093c                __aeabi_dmul
+                0x0000000008000af2                __aeabi_dadd
+                0x0000000008000dba                __aeabi_d2ulz
+                0x0000000008000e38                __aeabi_ddiv
+                0x00000000080010e4                __aeabi_dcmpeq
+ .text          0x0000000008001124      0x24c object/cm4.o
+                0x0000000008001124                __SysTick_init
+                0x000000000800115c                SysTickIntDisable
+                0x000000000800117c                SysTickIntEnable
+                0x000000000800119c                __SysTick_enable
+                0x00000000080011bc                __sysTick_disable
+                0x00000000080011dc                __getSysTickCount
+                0x00000000080011f4                __updateSysTick
+                0x000000000800121c                __getTime
+                0x0000000008001234                __get__Second
+                0x0000000008001258                __get__Minute
+                0x000000000800127c                __get__Hour
+                0x00000000080012a0                SysTick_Handler
+                0x00000000080012bc                __enable_fpu
+                0x00000000080012e0                ms_delay
+                0x0000000008001314                getmsTick
+                0x000000000800132c                wait_until
+                0x0000000008001360                SYS_SLEEP_WFI
+ .text          0x0000000008001370      0x1a8 object/mcu_info.o
+                0x0000000008001370                show_system_info
+                0x000000000800141c                store_product_id
+                0x0000000008001504                get_product_id
+ .text          0x0000000008001518      0x91c object/kstring.o
+                0x0000000008001518                __str_to_num
+                0x00000000080015fa                __reverse_str
+                0x0000000008001658                __strlen
+                0x0000000008001686                convert
+                0x0000000008001704                convertu32
+                0x000000000800175c                float2str
+                0x0000000008001828                str2float
+                0x000000000800192a                kmemset
+                0x0000000008001976                StrCat
+                0x00000000080019c0                strcopy
+                0x00000000080019fa                clear_str
+                0x0000000008001a38                strncopy
+                0x0000000008001a8a                strn4mcopy
+                0x0000000008001ad8                byte_to_hex
+                0x0000000008001b4c                show_byte_hex_str
+                0x0000000008001b94                show_byte_stream_hex
+                0x0000000008001bd4                strcomp
+                0x0000000008001c24                strncopy_cmd
+                0x0000000008001c72                uint16_to_str
+                0x0000000008001dc4                strCat_n_to_m
+ .text          0x0000000008001e34      0x3dc object/kmain.o
+                0x0000000008001e70                test_syscalls
+                0x0000000008001f88                test_syscalls2
+                0x000000000800206c                test_syscalls3
+                0x0000000008002190                kmain
+ .text          0x0000000008002210      0x110 object/stm32_startup.o
+                0x0000000008002210                Reset_Handler
+                0x00000000080022c8                RTC_WKUP_Handler
+                0x00000000080022c8                FLASH_Handler
+                0x00000000080022c8                DMA2_Stream7_Handler
+                0x00000000080022c8                OTG_HS_Handler
+                0x00000000080022c8                DMA2_Stream3_Handler
+                0x00000000080022c8                USART3_Handler
+                0x00000000080022c8                PendSV_Handler
+                0x00000000080022c8                NMI_Handler
+                0x00000000080022c8                SAI1_Handler
+                0x00000000080022c8                TIM6_DAC_Handler
+                0x00000000080022c8                CAN1_RX1_Handler
+                0x00000000080022c8                EXTI15_10_Handler
+                0x00000000080022c8                ADC_Handler
+                0x00000000080022c8                I2C1_EV_Handler
+                0x00000000080022c8                TAMP_STAMP_Handler
+                0x00000000080022c8                I2C3_ER_Handler
+                0x00000000080022c8                WWDG_Handler
+                0x00000000080022c8                EXTI4_Handler
+                0x00000000080022c8                I2C3_EV_Handler
+                0x00000000080022c8                DMA1_Stream1_Handler
+                0x00000000080022c8                DMA2_Stream4_Handler
+                0x00000000080022c8                DMA1_Stream7_Handler
+                0x00000000080022c8                OTG_FS_Handler
+                0x00000000080022c8                TIM1_BRK_TIM9_Handler
+                0x00000000080022c8                I2C1_ER_Handler
+                0x00000000080022c8                DMA1_Stream3_Handler
+                0x00000000080022c8                UsageFault_Handler
+                0x00000000080022c8                TIM1_UP_TIM10_Handler
+                0x00000000080022c8                CAN1_RX0_Handler
+                0x00000000080022c8                TIM1_CC_Handler
+                0x00000000080022c8                I2C2_ER_Handler
+                0x00000000080022c8                TIM8_CC_Handler
+                0x00000000080022c8                HDMI_CEC_Handler
+                0x00000000080022c8                SAI2_Handler
+                0x00000000080022c8                CAN1_SCE_Handler
+                0x00000000080022c8                DMA1_Stream0_Handler
+                0x00000000080022c8                OTG_HS_EP1_OUT_Handler
+                0x00000000080022c8                EXTI1_Handler
+                0x00000000080022c8                FMC_Handler
+                0x00000000080022c8                EXTI3_Handler
+                0x00000000080022c8                EXTI2_Handler
+                0x00000000080022c8                UART4_Handler
+                0x00000000080022c8                CAN2_RX1_Handler
+                0x00000000080022c8                EXTI9_5_Handler
+                0x00000000080022c8                USART1_Handler
+                0x00000000080022c8                CAN2_SCE_Handler
+                0x00000000080022c8                TIM3_Handler
+                0x00000000080022c8                DMA2_Stream6_Handler
+                0x00000000080022c8                Default_Handler
+                0x00000000080022c8                DCMI_Handler
+                0x00000000080022c8                TIM1_TRG_COM_TIM11_Handler
+                0x00000000080022c8                RTC_Alarm_Handler
+                0x00000000080022c8                TIM4_Handler
+                0x00000000080022c8                TIM8_UP_TIM13_Handler
+                0x00000000080022c8                CAN2_TX_Handler
+                0x00000000080022c8                SPI2_Handler
+                0x00000000080022c8                DMA2_Stream1_Handler
+                0x00000000080022c8                DMA1_Stream2_Handler
+                0x00000000080022c8                EXTI0_Handler
+                0x00000000080022c8                TIM8_BRK_TIM12_Handler
+                0x00000000080022c8                CAN2_RX0_Handler
+                0x00000000080022c8                DMA2_Stream5_Handler
+                0x00000000080022c8                DMA1_Stream6_Handler
+                0x00000000080022c8                SDIO_Handler
+                0x00000000080022c8                FMPI2C1_ERR_Handler
+                0x00000000080022c8                SPI1_Handler
+                0x00000000080022c8                I2C2_EV_Handler
+                0x00000000080022c8                SPDIF_Rx_Handler
+                0x00000000080022c8                DMA2_Stream2_Handler
+                0x00000000080022c8                SPI3_Handler
+                0x00000000080022c8                DMA2_Stream0_Handler
+                0x00000000080022c8                RCC_Handler
+                0x00000000080022c8                PVD_Handler
+                0x00000000080022c8                UART5_Handler
+                0x00000000080022c8                DMA1_Stream5_Handler
+                0x00000000080022c8                TIM5_Handler
+                0x00000000080022c8                QuadSPI_Handler
+                0x00000000080022c8                TIM7_Handler
+                0x00000000080022c8                TIM8_TRG_COM_TIM14_Handler
+                0x00000000080022c8                CAN1_TX_Handler
+                0x00000000080022c8                FPU_Handler
+                0x00000000080022c8                FMPI2C1_Handler
+                0x00000000080022c8                DMA1_Stream4_Handler
+                0x00000000080022c8                DebugMonitor_Handler
+                0x00000000080022c8                OTG_HS_WKUP_Handler
+                0x00000000080022c8                OTG_FS_WKUP_Handler
+                0x00000000080022c8                SPI4_Handler
+                0x00000000080022c8                OTG_HS_EP1_IN_Handler
+                0x00000000080022ce                HardFault_Handler
+                0x00000000080022d4                MemManage_Handler
+                0x00000000080022da                BusFault_Handler
+                0x00000000080022e0                SVCall_Handler
+ .text          0x0000000008002320      0x308 object/sys_clock.o
+                0x0000000008002320                __init_sys_clock
+                0x00000000080023ec                __APB1CLK_FREQ
+                0x0000000008002468                __APB2CLK_FREQ
+                0x00000000080024e4                __PLL_SYS_CLK
+                0x000000000800257c                __AHB_CLK
+ .text          0x0000000008002628      0x584 object/sys_usart.o
+                0x00000000080026d8                UART_Init
+                0x0000000008002772                UART_DeInit
+                0x00000000080027e0                UART_BRR_SAMPLING16
+                0x0000000008002974                UART_MspInit
+ .text          0x0000000008002bac      0x5c0 object/sys_gpio.o
+                0x0000000008002bac                GPIO_WritePin
+                0x0000000008002be0                GPIO_Init
+                0x0000000008002ee8                GPIO_DeInit
+                0x00000000080030d0                SPI_GPIOInit
+ .text          0x000000000800316c      0x434 object/kstdio.o
+                0x000000000800316c                kprintf
+                0x0000000008003300                putstr
+                0x00000000080033da                kscanf
+ .text          0x00000000080035a0      0x120 object/sys_init.o
+                0x00000000080035e8                __sys_init
+                0x00000000080036a0                SYS_ROUTINE
+                0x00000000080036ac                display_group_info
+ .text          0x00000000080036c0       0xd4 object/unistd.o
+                0x00000000080036c0                process_exit
+                0x00000000080036d4                getpid
+                0x00000000080036f2                read
+                0x0000000008003720                write
+                0x000000000800374e                getSysTickTime
+                0x000000000800376c                reboot
+                0x0000000008003780                yield
+ .text          0x0000000008003794        0x0 object/times.o
+ .text          0x0000000008003794        0x0 object/kunistd.o
+ .text          0x0000000008003794        0x0 object/ktimes.o
+ .text          0x0000000008003794      0x370 object/syscall.o
+                0x0000000008003794                simple_syscall_dispatch
+                0x000000000800383e                syscall_init
+                0x0000000008003918                sys_exit
+                0x000000000800394c                sys_getpid
+                0x00000000080039b8                sys_read
+                0x0000000008003a4a                sys_write
+                0x0000000008003aac                sys_time
+                0x0000000008003aba                sys_reboot
+                0x0000000008003adc                sys_yield
+ .text          0x0000000008003b04      0x1b8 object/serial_lin.o
+                0x0000000008003b04                SerialLin2_init
+                0x0000000008003b9c                SerialLin6_init
+                0x0000000008003c34                USART2_Handler
+                0x0000000008003c48                USART6_Handler
+                0x0000000008003c5c                noIntWrite
+                0x0000000008003c8c                noIntSendString
+ .text          0x0000000008003cbc      0xbe4 object/UsartRingBuffer.o
+                0x0000000008003cbc                Ringbuf_init
+                0x0000000008003d56                Look_for
+                0x0000000008003df6                GetDataFromBuffer
+                0x0000000008003f36                Uart_flush
+                0x0000000008003f72                Uart_peek
+                0x0000000008003fec                Uart_read
+                0x000000000800408c                Uart_write
+                0x00000000080041ac                IsDataAvailable
+                0x0000000008004230                Get_after
+                0x000000000800428e                Uart_sendstring
+                0x00000000080042bc                Uart_printbase
+                0x0000000008004354                Copy_upto
+                0x0000000008004454                Wait_for
+                0x000000000800453e                look_for_frame
+                0x00000000080046a4                Uart_isr
+                0x00000000080047b2                update_tail
+                0x0000000008004818                debug_buffer
+ .text          0x00000000080048a0      0x110 object/debug.o
+                0x00000000080048a0                __debugRamUsage
+                0x00000000080048ec                __digitalWriteDebugButton
+                0x0000000008004948                __digitalReadDebugButton
+                0x0000000008004978                __alalogReadDebug
+                0x0000000008004990                __analogWriteDebug
+ .text          0x00000000080049b0      0x228 object/timer.o
+                0x00000000080049ec                ConfigTimer2ForSystem
+                0x0000000008004a68                Delay_micro_second
+                0x0000000008004afc                Delay
+                0x0000000008004b2a                getMiliseconds
+                0x0000000008004b6c                getMicroseconds
+                0x0000000008004b9c                TIM2_Handler
+ .text          0x0000000008004bd8       0x12 object/sys_err.o
+                0x0000000008004bd8                Error_Handler
+ *fill*         0x0000000008004bea        0x2 
+ .text          0x0000000008004bec      0x364 object/sys_rtc.o
+                0x0000000008004bec                SYS_RTC_init
+                0x0000000008004e94                get_timeofDay
+ *(.rodata)
+ .rodata        0x0000000008004f50       0x64 object/mcu_info.o
+ .rodata        0x0000000008004fb4        0xa object/kstring.o
+ *fill*         0x0000000008004fbe        0x2 
+ .rodata        0x0000000008004fc0      0x2da object/kmain.o
+ *fill*         0x000000000800529a        0x2 
+ .rodata        0x000000000800529c        0x4 object/stm32_startup.o
+                0x000000000800529c                STACK_START
+ .rodata        0x00000000080052a0       0x18 object/sys_clock.o
+                0x00000000080052a0                AHBPrescTable
+                0x00000000080052b0                APBPrescTable
+ .rodata        0x00000000080052b8       0xd4 object/sys_init.o
+ .rodata        0x000000000800538c      0x705 object/syscall.o
+                0x000000000800597c                sys_errlist
+                0x0000000008005a80                sys_nerr
+                0x0000000008005a94                . = ALIGN (0x4)
+ *fill*         0x0000000008005a91        0x3 
+                0x0000000008005a94                _etext = .
+                0x0000000008005a94                _la_data = LOADADDR (.data)
+
+.glue_7         0x0000000008005a94        0x0
+ .glue_7        0x0000000008005a94        0x0 linker stubs
+
+.glue_7t        0x0000000008005a94        0x0
+ .glue_7t       0x0000000008005a94        0x0 linker stubs
+
+.vfp11_veneer   0x0000000008005a94        0x0
+ .vfp11_veneer  0x0000000008005a94        0x0 linker stubs
+
+.v4_bx          0x0000000008005a94        0x0
+ .v4_bx         0x0000000008005a94        0x0 linker stubs
+
+.iplt           0x0000000008005a94        0x0
+ .iplt          0x0000000008005a94        0x0 object/kfloat.o
+
+.rel.dyn        0x0000000008005a94        0x0
+ .rel.iplt      0x0000000008005a94        0x0 object/kfloat.o
+
+.data           0x0000000020000000       0x74 load address 0x0000000008005a94
+                0x0000000020000000                _sdata = .
+ *(.data)
+ .data          0x0000000020000000        0x0 object/kmath.o
+ .data          0x0000000020000000        0x0 object/kfloat.o
+ .data          0x0000000020000000        0x0 object/cm4.o
+ .data          0x0000000020000000        0x0 object/mcu_info.o
+ .data          0x0000000020000000       0x61 object/kstring.o
+ *fill*         0x0000000020000061        0x3 
+ .data          0x0000000020000064        0x4 object/kmain.o
+                0x0000000020000064                reboot_iterations
+ .data          0x0000000020000068        0x0 object/stm32_startup.o
+ .data          0x0000000020000068        0x0 object/sys_clock.o
+ .data          0x0000000020000068        0x0 object/sys_usart.o
+ .data          0x0000000020000068        0x0 object/sys_gpio.o
+ .data          0x0000000020000068        0x0 object/kstdio.o
+ .data          0x0000000020000068        0x0 object/sys_init.o
+ .data          0x0000000020000068        0x0 object/unistd.o
+ .data          0x0000000020000068        0x0 object/times.o
+ .data          0x0000000020000068        0x0 object/kunistd.o
+ .data          0x0000000020000068        0x0 object/ktimes.o
+ .data          0x0000000020000068        0x2 object/syscall.o
+ *fill*         0x000000002000006a        0x2 
+ .data          0x000000002000006c        0x8 object/serial_lin.o
+                0x000000002000006c                errObj
+ .data          0x0000000020000074        0x0 object/UsartRingBuffer.o
+ .data          0x0000000020000074        0x0 object/debug.o
+ .data          0x0000000020000074        0x0 object/timer.o
+ .data          0x0000000020000074        0x0 object/sys_err.o
+ .data          0x0000000020000074        0x0 object/sys_rtc.o
+                0x0000000020000074                . = ALIGN (0x4)
+                0x0000000020000074                _edata = .
+
+.igot.plt       0x0000000020000074        0x0 load address 0x0000000008005b08
+ .igot.plt      0x0000000020000074        0x0 object/kfloat.o
+
+.bss            0x0000000020000074      0x98d load address 0x0000000008005b08
+                0x0000000020000074                _sbss = .
+ *(.bss)
+ .bss           0x0000000020000074        0x0 object/kmath.o
+ .bss           0x0000000020000074        0x0 object/kfloat.o
+ .bss           0x0000000020000074        0x4 object/cm4.o
+ .bss           0x0000000020000078       0x14 object/mcu_info.o
+ .bss           0x000000002000008c       0x32 object/kstring.o
+ *fill*         0x00000000200000be        0x2 
+ .bss           0x00000000200000c0        0x4 object/kmain.o
+                0x00000000200000c0                counter
+ .bss           0x00000000200000c4        0xc object/stm32_startup.o
+                0x00000000200000c4                _bss_size
+                0x00000000200000c8                _data_size
+                0x00000000200000cc                _text_size
+ .bss           0x00000000200000d0        0x0 object/sys_clock.o
+ .bss           0x00000000200000d0        0x0 object/sys_usart.o
+ .bss           0x00000000200000d0        0x0 object/sys_gpio.o
+ .bss           0x00000000200000d0        0x0 object/kstdio.o
+ .bss           0x00000000200000d0        0x0 object/sys_init.o
+ .bss           0x00000000200000d0        0x0 object/unistd.o
+ .bss           0x00000000200000d0        0x0 object/times.o
+ .bss           0x00000000200000d0        0x0 object/kunistd.o
+ .bss           0x00000000200000d0        0x0 object/ktimes.o
+ .bss           0x00000000200000d0       0x8e object/syscall.o
+ *fill*         0x000000002000015e        0x2 
+ .bss           0x0000000020000160      0x890 object/serial_lin.o
+                0x0000000020000160                huart2
+                0x00000000200005a8                huart6
+ .bss           0x00000000200009f0        0x0 object/UsartRingBuffer.o
+ .bss           0x00000000200009f0        0xc object/debug.o
+                0x00000000200009f4                CURRENT_MSP
+                0x00000000200009f8                DEBUG_BUTTON
+                0x00000000200009fa                DEBUG_ANALOG_IO
+ .bss           0x00000000200009fc        0x5 object/timer.o
+ .bss           0x0000000020000a01        0x0 object/sys_err.o
+ .bss           0x0000000020000a01        0x0 object/sys_rtc.o
+                0x0000000020000a01                _ebss = .
+OUTPUT(build/final.elf elf32-littlearm)
+LOAD linker stubs
+
+.comment        0x0000000000000000       0x33
+ .comment       0x0000000000000000       0x33 object/kmath.o
+                                         0x34 (size before relaxing)
+ .comment       0x0000000000000033       0x34 object/kfloat.o
+ .comment       0x0000000000000033       0x34 object/cm4.o
+ .comment       0x0000000000000033       0x34 object/mcu_info.o
+ .comment       0x0000000000000033       0x34 object/kstring.o
+ .comment       0x0000000000000033       0x34 object/kmain.o
+ .comment       0x0000000000000033       0x34 object/stm32_startup.o
+ .comment       0x0000000000000033       0x34 object/sys_clock.o
+ .comment       0x0000000000000033       0x34 object/sys_usart.o
+ .comment       0x0000000000000033       0x34 object/sys_gpio.o
+ .comment       0x0000000000000033       0x34 object/kstdio.o
+ .comment       0x0000000000000033       0x34 object/sys_init.o
+ .comment       0x0000000000000033       0x34 object/unistd.o
+ .comment       0x0000000000000033       0x34 object/times.o
+ .comment       0x0000000000000033       0x34 object/kunistd.o
+ .comment       0x0000000000000033       0x34 object/ktimes.o
+ .comment       0x0000000000000033       0x34 object/syscall.o
+ .comment       0x0000000000000033       0x34 object/serial_lin.o
+ .comment       0x0000000000000033       0x34 object/UsartRingBuffer.o
+ .comment       0x0000000000000033       0x34 object/debug.o
+ .comment       0x0000000000000033       0x34 object/timer.o
+ .comment       0x0000000000000033       0x34 object/sys_err.o
+ .comment       0x0000000000000033       0x34 object/sys_rtc.o
+
+.ARM.attributes
+                0x0000000000000000       0x32
+ .ARM.attributes
+                0x0000000000000000       0x32 object/kmath.o
+ .ARM.attributes
+                0x0000000000000032       0x32 object/kfloat.o
+ .ARM.attributes
+                0x0000000000000064       0x32 object/cm4.o
+ .ARM.attributes
+                0x0000000000000096       0x32 object/mcu_info.o
+ .ARM.attributes
+                0x00000000000000c8       0x32 object/kstring.o
+ .ARM.attributes
+                0x00000000000000fa       0x32 object/kmain.o
+ .ARM.attributes
+                0x000000000000012c       0x32 object/stm32_startup.o
+ .ARM.attributes
+                0x000000000000015e       0x32 object/sys_clock.o
+ .ARM.attributes
+                0x0000000000000190       0x32 object/sys_usart.o
+ .ARM.attributes
+                0x00000000000001c2       0x32 object/sys_gpio.o
+ .ARM.attributes
+                0x00000000000001f4       0x32 object/kstdio.o
+ .ARM.attributes
+                0x0000000000000226       0x32 object/sys_init.o
+ .ARM.attributes
+                0x0000000000000258       0x32 object/unistd.o
+ .ARM.attributes
+                0x000000000000028a       0x37 object/times.o
+ .ARM.attributes
+                0x00000000000002c1       0x37 object/kunistd.o
+ .ARM.attributes
+                0x00000000000002f8       0x37 object/ktimes.o
+ .ARM.attributes
+                0x000000000000032f       0x32 object/syscall.o
+ .ARM.attributes
+                0x0000000000000361       0x32 object/serial_lin.o
+ .ARM.attributes
+                0x0000000000000393       0x32 object/UsartRingBuffer.o
+ .ARM.attributes
+                0x00000000000003c5       0x32 object/debug.o
+ .ARM.attributes
+                0x00000000000003f7       0x32 object/timer.o
+ .ARM.attributes
+                0x0000000000000429       0x32 object/sys_err.o
+ .ARM.attributes
+                0x000000000000045b       0x32 object/sys_rtc.o

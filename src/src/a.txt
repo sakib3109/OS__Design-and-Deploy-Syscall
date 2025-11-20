@@ -1,0 +1,133 @@
+==========SVCall_Handler====================
+__attribute__((naked)) void SVCall_Handler(void)
+{
+    __asm volatile (
+        // Determine which stack pointer was in use
+        "tst lr, #4\n\t"
+        "ite eq\n\t"
+        "mrseq r0, msp\n\t"
+        "mrsne r0, psp\n\t"
+        
+        // R0 now points to stack frame
+        // Stack frame: [R0, R1, R2, R3, R12, LR, PC, xPSR]
+        
+        // Extract SVC number from instruction
+        "ldr r1, [r0, #24]\n\t"     // R1 = saved PC (stack[6])
+        "sub r1, r1, #2\n\t"         // Go back to svc instruction
+        "ldrb r1, [r1]\n\t"          // Load lower byte (SVC number)
+        
+        // Extract arguments from stack
+        "ldr r2, [r0, #4]\n\t"       // R2 = arg1 (saved R1)
+        "ldr r3, [r0, #8]\n\t"       // R3 = arg2 (saved R2)
+        "ldr r12, [r0, #12]\n\t"     // R12 = arg3 (saved R3)
+        
+        // Prepare for C call: (svc_num, arg1, arg2, arg3)
+        "mov r0, r1\n\t"             // R0 = svc_num (from instruction)
+        "mov r1, r2\n\t"             // R1 = arg1
+        "mov r2, r3\n\t"             // R2 = arg2
+        "mov r3, r12\n\t"            // R3 = arg3
+        
+        // Call dispatcher
+        "push {r4, lr}\n\t"
+        "bl simple_syscall_dispatch\n\t"
+        "pop {r4, lr}\n\t"
+        
+        // Store result back to stack
+        "tst lr, #4\n\t"
+        "ite eq\n\t"
+        "mrseq r1, msp\n\t"
+        "mrsne r1, psp\n\t"
+        "str r0, [r1, #0]\n\t"
+        
+        "bx lr\n\t"
+        ::: "memory"
+    );
+}
+
+========functions=======
+int read(int fd, char *buf, uint32_t size)
+{
+    int result;
+    __asm volatile (
+        "mov r0, %2\n\t"     // Load fd into R0 (first arg)
+        "mov r1, %3\n\t"     // Load buf into R1 (second arg)
+        "mov r2, %4\n\t"     // Load size into R2 (third arg)
+        "svc %1\n\t"         // SVC with syscall NUMBER (not #0!)
+        "mov %0, r0\n\t"
+        : "=r" (result)
+        : "i" (SYS_read), "r" (fd), "r" (buf), "r" (size)
+        : "r0", "r1", "r2"
+    );
+    return result;
+}
+void process_exit(void)
+{
+    __asm volatile (
+        "svc %0\n\t"
+        :
+        : "i" (SYS__exit)
+        :
+    );
+}
+
+uint32_t getpid(void)
+{
+    uint32_t result;
+    __asm volatile (
+        "svc %1\n\t"
+        "mov %0, r0\n\t"
+        : "=r" (result)
+        : "i" (SYS_getpid)
+        : "r0"
+    );
+    return result;
+}
+
+int write(int fd, const char *buf, uint32_t size)
+{
+    int result;
+    __asm volatile (
+        "mov r0, %2\n\t"
+        "mov r1, %3\n\t"
+        "mov r2, %4\n\t"
+        "svc %1\n\t"
+        "mov %0, r0\n\t"
+        : "=r" (result)
+        : "i" (SYS_write), "r" (fd), "r" (buf), "r" (size)
+        : "r0", "r1", "r2"
+    );
+    return result;
+}
+
+uint32_t getSysTickTime(void)
+{
+    uint32_t result;
+    __asm volatile (
+        "svc %1\n\t"
+        "mov %0, r0\n\t"
+        : "=r" (result)
+        : "i" (SYS___time)
+        : "r0"
+    );
+    return result;
+}
+
+void reboot(void)
+{
+    __asm volatile (
+        "svc %0\n\t"
+        :
+        : "i" (SYS_reboot)
+        :
+    );
+}
+
+void yield(void)
+{
+    __asm volatile (
+        "svc %0\n\t"
+        :
+        : "i" (SYS_yield)
+        :
+    );
+}
